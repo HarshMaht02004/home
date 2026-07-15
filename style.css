@@ -1,0 +1,516 @@
+/* ============================================================
+   FISCAL FORUM — Neo-Brutalist Design System
+   Cream/white base, thick black borders, hard offset shadows,
+   forest green + mint accents, Space Grotesk / JetBrains Mono
+   ============================================================ */
+
+:root{
+  --cream:      #F5F1E6;
+  --white:      #FFFFFF;
+  --ink:        #12140F;
+  --forest:     #1B4332;
+  --forest-2:   #2D6A4F;
+  --mint:       #9EF0C4;
+  --mint-deep:  #4FD69C;
+  --sun:        #F2C744;
+  --bright-yellow: #FFE600;
+
+  --border-w:   3px;
+  --shadow-off: 8px;
+  --shadow-off-sm: 5px;
+
+  --display: "Space Grotesk", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+
+  --ease: cubic-bezier(.16,.84,.32,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--display);
+  overflow-x:hidden;
+}
+
+img{ max-width:100%; display:block; }
+
+a{ color:inherit; text-decoration:none; }
+
+.eyebrow{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:13px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--forest);
+  margin-bottom:18px;
+  font-weight:500;
+}
+
+/* ---------------------------- NAV ---------------------------- */
+.topnav{
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:200;
+  background:rgba(245,241,230,.88);
+  backdrop-filter:blur(8px);
+  border-bottom:var(--border-w) solid var(--ink);
+}
+.nav-inner{
+  max-width:1320px;
+  margin:0 auto;
+  padding:16px 32px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand{ display:flex; align-items:center; gap:10px; }
+.brand-mark{
+  display:grid; place-items:center;
+  width:34px; height:34px;
+  background:var(--forest);
+  color:var(--mint);
+  border:var(--border-w) solid var(--ink);
+  font-family:var(--mono);
+  font-weight:700;
+  font-size:14px;
+}
+.brand-name{
+  font-weight:700;
+  letter-spacing:.02em;
+  font-size:16px;
+}
+.nav-links{
+  display:flex;
+  gap:32px;
+  font-size:14px;
+  font-weight:500;
+}
+.nav-links a{ position:relative; }
+.nav-links a::after{
+  content:"";
+  position:absolute; left:0; bottom:-4px;
+  width:0%; height:2px;
+  background:var(--forest);
+  transition:width .25s var(--ease);
+}
+.nav-links a:hover::after{ width:100%; }
+
+.nav-cta{
+  font-family:var(--mono);
+  font-size:13px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  background:var(--mint);
+  color:var(--ink);
+  border:var(--border-w) solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);
+  padding:10px 20px;
+  cursor:pointer;
+  transition:transform .15s var(--ease), box-shadow .15s var(--ease);
+}
+.nav-cta:hover{
+  transform:translate(-2px,-2px);
+  box-shadow:6px 6px 0 var(--ink);
+}
+.nav-cta:active{
+  transform:translate(0,0);
+  box-shadow:2px 2px 0 var(--ink);
+}
+
+@media (max-width: 860px){
+  .nav-links{ display:none; }
+}
+
+/* ===================== HERO ZOOM SECTION ===================== */
+.hero-zoom{
+  position:relative;
+  height:260vh; /* scroll runway for the zoom animation */
+}
+
+.hero-zoom-sticky{
+  position:sticky;
+  top:0;
+  height:100vh;
+  width:100%;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(158,240,196,.35), transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(27,67,50,.12), transparent 50%),
+    var(--cream);
+}
+
+/* thin background grid texture, quiet ambient detail */
+.hero-zoom-sticky::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(var(--ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ink) 1px, transparent 1px);
+  background-size:64px 64px;
+  opacity:.045;
+  pointer-events:none;
+}
+
+/* wraps the zooming image + the cloud/flash overlay so both can
+   be faded out together at the very end, as one clean unit */
+.hero-visual{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  will-change:opacity;
+  transition:opacity .6s var(--ease);
+}
+
+/* icon-only scroll affordance — no copy, just a quiet moving chevron */
+.scroll-cue{
+  position:absolute;
+  bottom:36px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:5;
+  width:30px;
+  height:30px;
+  border:var(--border-w) solid var(--ink);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--white);
+  will-change:opacity, transform;
+}
+.scroll-cue-arrow{
+  display:block;
+  width:8px;
+  height:8px;
+  border-right:2px solid var(--ink);
+  border-bottom:2px solid var(--ink);
+  transform:rotate(45deg) translate(-1px,-1px);
+  animation:bob 1.6s ease-in-out infinite;
+}
+@keyframes bob{
+  0%,100%{ transform:rotate(45deg) translate(-1px,-1px); }
+  50%{ transform:rotate(45deg) translate(2px,2px); }
+}
+
+/* ---- cloudy flash-text overlay, shown once the fast zoom lands ---- */
+.cloud-flash{
+  position:absolute;
+  inset:0;
+  z-index:8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  opacity:0;
+  pointer-events:none;
+  background:rgba(245,241,230,.94);
+  transition:opacity .18s ease-out;
+  will-change:opacity;
+}
+
+.cloud-blob{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(50px);
+  opacity:.65;
+}
+.cloud-blob.b1{
+  width:46vw; height:46vw;
+  left:-10%; top:-8%;
+  background:radial-gradient(circle, var(--mint), transparent 70%);
+  animation:drift1 14s ease-in-out infinite;
+}
+.cloud-blob.b2{
+  width:38vw; height:38vw;
+  right:-8%; top:10%;
+  background:radial-gradient(circle, #ffffff, transparent 70%);
+  animation:drift2 17s ease-in-out infinite;
+}
+.cloud-blob.b3{
+  width:40vw; height:40vw;
+  left:12%; bottom:-14%;
+  background:radial-gradient(circle, rgba(27,67,50,.35), transparent 70%);
+  animation:drift3 19s ease-in-out infinite;
+}
+.cloud-blob.b4{
+  width:30vw; height:30vw;
+  right:6%; bottom:-10%;
+  background:radial-gradient(circle, #ffffff, transparent 70%);
+  animation:drift1 12s ease-in-out infinite reverse;
+}
+@keyframes drift1{
+  0%,100%{ transform:translate(0,0) scale(1); }
+  50%{ transform:translate(4%,3%) scale(1.08); }
+}
+@keyframes drift2{
+  0%,100%{ transform:translate(0,0) scale(1); }
+  50%{ transform:translate(-5%,4%) scale(1.05); }
+}
+@keyframes drift3{
+  0%,100%{ transform:translate(0,0) scale(1); }
+  50%{ transform:translate(3%,-4%) scale(1.1); }
+}
+
+.flash-line{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:center;
+  gap:.22em .26em;
+  max-width:min(1100px, 90vw);
+  margin:0;
+  padding:0 20px;
+  font-family:var(--display);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:-.01em;
+  font-size:clamp(24px, 4.8vw, 54px);
+  line-height:1.15;
+  text-align:center;
+  color:var(--ink);
+}
+.flash-line .word{
+  display:inline-block;
+  opacity:0;
+  transform:scale(1.3) translateY(8px);
+  color:var(--ink);
+  font-weight:800;
+  background:var(--bright-yellow);
+  border:var(--border-w) solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);
+  padding:.06em .22em .1em;
+}
+.cloud-flash.is-playing .word{
+  animation:wordPop .4s var(--ease) forwards;
+}
+.cloud-flash.is-playing .word:nth-child(1){ animation-delay:.00s; }
+.cloud-flash.is-playing .word:nth-child(2){ animation-delay:.09s; }
+.cloud-flash.is-playing .word:nth-child(3){ animation-delay:.18s; }
+.cloud-flash.is-playing .word:nth-child(4){ animation-delay:.27s; }
+.cloud-flash.is-playing .word:nth-child(5){ animation-delay:.36s; }
+.cloud-flash.is-playing .word:nth-child(6){ animation-delay:.45s; }
+.cloud-flash.is-playing .word:nth-child(7){ animation-delay:.54s; }
+
+@keyframes wordPop{
+  0%{ opacity:0; transform:scale(1.3) translateY(8px); filter:blur(3px); }
+  65%{ opacity:1; transform:scale(.97) translateY(0); filter:blur(0); }
+  100%{ opacity:1; transform:scale(1) translateY(0); }
+}
+
+.hero-frame{
+  position:relative;
+  width:min(1180px, 78vw);
+  aspect-ratio:3/2;
+  border:var(--border-w) solid var(--ink);
+  box-shadow:var(--shadow-off) var(--shadow-off) 0 var(--ink);
+  background:var(--white);
+  overflow:hidden;
+  will-change:transform;
+  transform-origin:38% 45%; /* biases zoom toward the monitor in the artwork */
+}
+.hero-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.hero-frame-border{
+  position:absolute; inset:0;
+  border:var(--border-w) solid var(--ink);
+  pointer-events:none;
+  will-change:opacity;
+}
+
+/* ===================== PRODUCTS SECTION ===================== */
+.products{
+  position:relative;
+  padding:48px 0 80px;
+  background:var(--cream);
+  border-top:var(--border-w) solid var(--ink);
+}
+
+/* Clean handoff: heading and cards ease in on arrival instead of
+   snapping into place. Cards fade only (opacity) so this never
+   fights with the hover-lift transform already on .product-card;
+   the heading gets a fuller fade-up since nothing else touches
+   its transform. */
+.products-head.reveal{
+  opacity:0;
+  transform:translateY(26px);
+  transition:opacity .7s var(--ease), transform .7s var(--ease);
+}
+.products-head.reveal.is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.product-card.reveal{
+  opacity:0;
+  transition:opacity .55s var(--ease);
+}
+.product-card.reveal.is-visible{
+  opacity:1;
+}
+
+.products-head{
+  max-width:1320px;
+  margin:0 auto;
+  padding:0 32px;
+  margin-bottom:56px;
+}
+.products-head h2{
+  font-size:clamp(32px, 4.4vw, 54px);
+  line-height:1.05;
+  margin:0 0 18px;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+.products-sub{
+  font-size:16px;
+  line-height:1.6;
+  color:#3a3d36;
+  max-width:560px;
+  margin:0;
+}
+
+.products-row{
+  display:flex;
+  gap:28px;
+  overflow-x:auto;
+  padding:8px 32px 32px;
+  scrollbar-width:none;
+  cursor:grab;
+}
+.products-row::-webkit-scrollbar{ display:none; }
+.products-row.dragging{
+  cursor:grabbing;
+  scroll-behavior:auto;
+}
+
+.product-card{
+  flex:0 0 auto;
+  width:340px;
+  background:var(--white);
+  border:var(--border-w) solid var(--ink);
+  box-shadow:var(--shadow-off-sm) var(--shadow-off-sm) 0 var(--ink);
+  transition:transform .2s var(--ease), box-shadow .2s var(--ease);
+  display:flex;
+  flex-direction:column;
+}
+.product-card:hover{
+  transform:translate(-4px,-4px);
+  box-shadow:12px 12px 0 var(--forest);
+}
+
+.product-media{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  border-bottom:var(--border-w) solid var(--ink);
+}
+.product-media img{
+  width:100%; height:100%;
+  object-fit:cover;
+  transition:transform .5s var(--ease);
+}
+.product-card:hover .product-media img{
+  transform:scale(1.06);
+}
+.product-media::after{
+  content:attr(data-tag);
+}
+.product-card[data-tag]::before{
+  content:attr(data-tag);
+  position:absolute;
+  z-index:2;
+  margin:12px;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  background:var(--mint);
+  color:var(--ink);
+  border:2px solid var(--ink);
+  padding:4px 10px;
+}
+
+.product-info{
+  padding:22px 22px 24px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+.product-index{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--forest);
+  font-weight:700;
+  margin-bottom:8px;
+}
+.product-info h3{
+  font-size:21px;
+  margin:0 0 10px;
+  font-weight:700;
+}
+.product-info p{
+  font-size:14.5px;
+  line-height:1.55;
+  color:#3a3d36;
+  margin:0 0 18px;
+  flex:1;
+}
+.product-link{
+  font-family:var(--mono);
+  font-size:13px;
+  font-weight:700;
+  color:var(--ink);
+  border-bottom:2px solid var(--mint-deep);
+  align-self:flex-start;
+  padding-bottom:2px;
+  transition:border-color .2s var(--ease), color .2s var(--ease);
+}
+.product-link:hover{
+  color:var(--forest);
+  border-color:var(--forest);
+}
+
+.products-scroll-track{
+  max-width:1320px;
+  margin:8px auto 0;
+  padding:0 32px;
+}
+.products-scroll-track::before{
+  content:"";
+  display:block;
+  height:3px;
+  background:var(--ink);
+  opacity:.15;
+  position:relative;
+}
+.products-scroll-fill{
+  height:3px;
+  width:16%;
+  background:var(--forest);
+  margin-top:-3px;
+  transition:width .1s linear;
+}
+
+@media (max-width: 640px){
+  .hero-frame{ width:92vw; }
+  .product-card{ width:78vw; }
+  .products{ padding:40px 0 60px; }
+}
